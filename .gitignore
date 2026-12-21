@@ -20,3 +20,11 @@ data/raw/
 # Temporary files
 .pytest_cache/
 *.log
+# VS Code settings
+.vscode/
+
+# Customer-level processed data
+data/processed/*.parquet
+
+# Original notebook backup
+notebooks/01_data_quality.ipynb

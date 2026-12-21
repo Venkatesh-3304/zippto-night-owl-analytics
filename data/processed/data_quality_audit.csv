@@ -1,0 +1,8 @@
+step,cleaning_stage,records_before,records_removed,records_after
+1,Raw data ingestion,340249,0,340249
+2,Exact duplicate removal,340249,1133,339116
+3,City standardization,339116,0,339116
+4,Timezone normalization,339116,0,339116
+5,Logical duplicate removal,339116,2569,336547
+6,Test order removal,336547,900,335647
+7,Final analytical table,335647,0,335647
