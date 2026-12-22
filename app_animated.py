@@ -38,10 +38,10 @@ def load_data():
 
 
 @st.cache_resource
-def frontend_folder():
+def frontend_folder(frontend_html):
     # Build a self-contained browser bundle using the installed Plotly package.
     folder = Path(tempfile.mkdtemp(prefix="zippto_ui_"))
-    shutil.copyfile(FRONTEND, folder / "index.html")
+    (folder / "index.html").write_text(frontend_html, encoding="utf-8")
     (folder / "plotly.min.js").write_text(get_plotlyjs(), encoding="utf-8")
     return str(folder)
 
@@ -145,7 +145,7 @@ f = st.session_state.zippto_filters
 
 if "zippto_chat_history" not in st.session_state:
     st.session_state.zippto_chat_history = []
-component = declare_component("zippto_night_owl_ui", path=frontend_folder())
+component = declare_component("zippto_night_owl_ui_v2", path=frontend_folder(FRONTEND.read_text(encoding="utf-8")))
 value = component(options=opts, filters=f, metrics=aggregate(df,f),
                   experiment=experiment_readout(df),
                   chat_history=st.session_state.zippto_chat_history,
