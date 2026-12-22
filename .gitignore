@@ -28,3 +28,7 @@ data/processed/*.parquet
 
 # Original notebook backup
 notebooks/01_data_quality.ipynb
+
+# M3 original notebook and temporary notebook
+notebooks/03_business_questions.ipynb
+Untitled.ipynb
