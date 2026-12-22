@@ -11,6 +11,7 @@ import pandas as pd
 import streamlit as st
 from streamlit.components.v1 import declare_component
 from plotly.offline import get_plotlyjs
+from src.ask_the_data import answer_question
 
 st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide")
 ROOT = Path(__file__).resolve().parent
@@ -141,13 +142,61 @@ opts = choices(df)
 if "zippto_filters" not in st.session_state:
     st.session_state.zippto_filters = default_filters(opts)
 f = st.session_state.zippto_filters
+
+if "zippto_chat_history" not in st.session_state:
+    st.session_state.zippto_chat_history = []
 component = declare_component("zippto_night_owl_ui", path=frontend_folder())
 value = component(options=opts, filters=f, metrics=aggregate(df,f),
-                  experiment=experiment_readout(df), key="zippto_workspace",
+                  experiment=experiment_readout(df),
+                  chat_history=st.session_state.zippto_chat_history,
+                  key="zippto_workspace",
                   default=None)
 
 # Frontend controls return a filter selection. Python remains the source of truth.
-if value is not None:
+if isinstance(value, dict) and value.get("action") == "chat":
+
+    request_id = value.get("request_id")
+    question = value.get("question")
+
+    history = st.session_state.zippto_chat_history
+
+    valid_request = (
+        isinstance(request_id, str)
+        and 0 < len(request_id) <= 100
+        and isinstance(question, str)
+        and 0 < len(question.strip()) <= 500
+    )
+
+    already_processed = any(
+        item["request_id"] == request_id
+        for item in history
+    )
+
+    if valid_request and not already_processed:
+
+        question = question.strip()
+
+        try:
+            result = answer_question(question, df, ROOT)
+
+        except Exception:
+            result = {
+                "answer": "Unable to calculate this answer. Please try a supported question.",
+                "scope": "No result",
+                "source": "Analytics assistant"
+            }
+
+        history.append({
+            "request_id": request_id,
+            "question": question,
+            **result
+        })
+
+        st.session_state.zippto_chat_history = history[-12:]
+
+        st.rerun()
+
+elif value is not None:
     new_filters = sanitize(value, opts)
     if new_filters != f:
         st.session_state.zippto_filters = new_filters

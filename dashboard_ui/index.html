@@ -99,6 +99,203 @@ body.dark .kpi:hover,body.dark .panel:hover{box-shadow:0 15px 40px #0006}
 }
 @media(max-width:760px){.shell{padding:11px}.layout{margin-top:16px}.kpi{padding:15px;min-height:112px}.metrics,.cardgrid{gap:10px}.panels{gap:13px}.panel{padding:14px}.plot{height:300px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+
+/* Ask-the-data interface */
+
+.chat-layout {
+    display:grid;
+    gap:18px;
+    animation:chatEnter .45s ease both;
+}
+
+@keyframes chatEnter {
+    from {opacity:0; transform:translateY(12px)}
+    to {opacity:1; transform:translateY(0)}
+}
+
+.chat-intro {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.chat-avatar {
+    width:46px;
+    height:46px;
+    flex-shrink:0;
+    border-radius:16px;
+    display:grid;
+    place-items:center;
+    color:white;
+    font-size:22px;
+    font-weight:800;
+    background:linear-gradient(135deg,#581c87,#a855f7);
+    box-shadow:0 6px 18px #7c3aed35;
+}
+
+.chat-intro h2 {
+    margin:0 0 5px;
+}
+
+.chat-description,
+.chat-meta {
+    font-size:12px;
+    opacity:.72;
+    line-height:1.6;
+}
+
+.chat-history {
+    min-height:200px;
+    max-height:540px;
+    overflow-y:auto;
+    padding:16px 8px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    border-radius:18px;
+    background:color-mix(in srgb,currentColor 4%,transparent);
+}
+
+.chat-message {
+    padding:16px 18px;
+    border-radius:18px;
+    max-width:85%;
+    font-size:14px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    animation:chatEnter .3s ease both;
+}
+
+.chat-user {
+    align-self:flex-end;
+    background:linear-gradient(135deg,#6d28d9,#9333ea);
+    color:white;
+    border-bottom-right-radius:5px;
+    box-shadow:0 5px 15px #7c3aed25;
+}
+
+.chat-assistant {
+    align-self:flex-start;
+    border:1px solid color-mix(
+        in srgb,currentColor 12%,transparent
+    );
+    background:color-mix(
+        in srgb,currentColor 5%,transparent
+    );
+    border-bottom-left-radius:5px;
+}
+
+.chat-assistant-label {
+    font-weight:800;
+    margin-bottom:6px;
+    color:#a855f7;
+}
+
+.chat-meta {
+    border-top:1px solid color-mix(
+        in srgb,currentColor 12%,transparent
+    );
+    margin-top:12px;
+    padding-top:10px;
+}
+
+.chat-form {
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+}
+
+.chat-input {
+    flex:1;
+    min-width:0;
+    padding:15px;
+    color:inherit;
+    font:inherit;
+    background:color-mix(
+        in srgb,currentColor 4%,transparent
+    );
+    border:1px solid color-mix(
+        in srgb,currentColor 20%,transparent
+    );
+    border-radius:14px;
+    outline:none;
+}
+
+.chat-input:focus {
+    border-color:#9333ea;
+    box-shadow:0 0 0 3px #9333ea25;
+}
+
+.chat-send {
+    border:0;
+    background:linear-gradient(135deg,#6d28d9,#9333ea);
+    color:white;
+    padding:12px 22px;
+    border-radius:14px;
+    font-weight:800;
+    cursor:pointer;
+    transition:transform .2s ease;
+}
+
+.chat-send:hover {
+    transform:translateY(-2px);
+}
+
+.chat-send:disabled {
+    opacity:.5;
+    cursor:wait;
+}
+
+.chat-suggestions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:15px;
+}
+
+.chat-suggestion {
+    background:transparent;
+    border:1px solid #9333ea55;
+    color:inherit;
+    text-align:left;
+    padding:10px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    font:inherit;
+    font-size:12px;
+    transition:background .2s, transform .2s;
+}
+
+.chat-suggestion:hover {
+    background:#9333ea15;
+    transform:translateY(-2px);
+}
+
+.chat-thinking {
+    opacity:.75;
+    animation:chatPulse 1.4s infinite alternate;
+}
+
+@keyframes chatPulse {
+    from {opacity:.4}
+    to {opacity:1}
+}
+
+@media (max-width:600px) {
+    .chat-message { max-width:96%; }
+    .chat-send { padding:12px 15px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .chat-layout,
+    .chat-message,
+    .chat-thinking {
+        animation:none;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -110,6 +307,7 @@ body.dark .kpi:hover,body.dark .panel:hover{box-shadow:0 15px 40px #0006}
 <button data-page="economics">Unit economics</button>
 <button data-page="operations">Store performance</button>
 <button data-page="experiment">Experiment</button>
+<button data-page="ask">Ask the data</button>
 </nav>
 <div class="tools"><span class="date">Aug – Nov 2026 · IST</span><button class="filter-toggle" id="mobileFilters" title="Show filters" aria-label="Toggle filters">☷</button><button class="theme" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button></div>
 </header>
@@ -143,7 +341,10 @@ const groupNames={control:"Control",free_delivery:"Free delivery"};
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let opts=null, filters=null, draft=null, metrics=null, experiment=null, page="overview", pending=false, selectedCity=null, selectedStore="All stores";
 let pageTimer=null, entryTimer=null, themeBusy=false, plotJobs=[];
-const pageInfo={overview:["Business overview","Track demand, customer loyalty and delivery performance."],economics:["Unit economics","Understand where revenue becomes profit or loss."],operations:["Store performance","Drill down from city to individual store."],experiment:["Experiment readout","Free delivery versus control · randomized eight-week test."]};
+const pageInfo={ask:[
+    "Ask the data",
+    "Explore Zippto's performance using everyday questions."
+],overview:["Business overview","Track demand, customer loyalty and delivery performance."],economics:["Unit economics","Understand where revenue becomes profit or loss."],operations:["Store performance","Drill down from city to individual store."],experiment:["Experiment readout","Free delivery versus control · randomized eight-week test."]};
 function send(type,extra={}){window.parent.postMessage({isStreamlitMessage:true,type,...extra},"*")}
 let lastHeight=0;function size(){const h=Math.ceil(document.querySelector(".shell").getBoundingClientRect().height)+6;if(h!==lastHeight){lastHeight=h;send("streamlit:setFrameHeight",{height:h})}}
 new ResizeObserver(size).observe(document.querySelector(".shell"));
@@ -283,15 +484,239 @@ function experimentView(run=true){let e=experiment,c=colors(),rs=e.results||[];
  animate("exusers",e.assigned,x=>fmt(x),run);animate("exlift",e.lift,x=>(x>=0?"+":"")+pct(x),run);animate("exlast",e.weekly.at(-1)?.lift??0,x=>pct(x),run);
  plot("lift",[{type:"scatter",mode:"lines+markers",x:e.weekly.map(r=>r.week),y:e.weekly.map(r=>r.lift),line:{color:c.purple,width:3},marker:{color:c.pink,size:8},fill:"tozeroy",fillcolor:"rgba(124,58,180,.12)",hovertemplate:"%{x|%d %b}<br>%{y:.2f}%<extra></extra>"}],{yaxis:{title:"Lift (%)",gridcolor:c.line,zeroline:true,zerolinecolor:c.muted},xaxis:{tickformat:"%d %b"}});
 }
+
+let chatHistory = [];
+let chatPending = null;
+
+const suggestedQuestions = [
+    "How many night orders were delivered?",
+    "Which city has the worst night profitability?",
+    "What is the night repeat rate?",
+    "What is the night break-even demand?",
+    "Did free delivery improve profitability?",
+    "Do night users order more during the day?",
+    "Forecast night demand for the next four weeks"
+];
+
+function submitChat(question) {
+
+    question = question.trim().slice(0, 500);
+
+    if (!question || chatPending) return;
+
+    const request_id = (
+        globalThis.crypto?.randomUUID?.()
+        || String(Date.now()) + "-" + Math.random()
+    );
+
+    chatPending = {
+        request_id,
+        question
+    };
+
+    chatView();
+
+    send("streamlit:setComponentValue", {
+        value: {
+            action:"chat",
+            request_id,
+            question
+        },
+        dataType:"json"
+    });
+}
+
+function syncChat(args) {
+
+    chatHistory = Array.isArray(args.chat_history)
+        ? args.chat_history
+        : [];
+
+    if (
+        chatPending
+        && chatHistory.some(
+            item => item.request_id === chatPending.request_id
+        )
+    ) {
+        chatPending = null;
+    }
+}
+
+function chatMessage(container, role, text, metadata=null) {
+
+    const message = document.createElement("div");
+
+    message.className =
+        "chat-message " +
+        (role === "user" ? "chat-user" : "chat-assistant");
+
+    if (role === "assistant") {
+
+        const label = document.createElement("div");
+
+        label.className = "chat-assistant-label";
+
+        label.textContent = "Zippto Data Assistant";
+
+        message.appendChild(label);
+    }
+
+    const body = document.createElement("div");
+
+    body.textContent = text;
+
+    message.appendChild(body);
+
+    if (metadata) {
+
+        const meta = document.createElement("div");
+
+        meta.className = "chat-meta";
+
+        meta.textContent =
+            "Scope: " + metadata.scope +
+            "\nSource: " + metadata.source;
+
+        message.appendChild(meta);
+    }
+
+    container.appendChild(message);
+}
+
+function chatView() {
+
+    $("screen").innerHTML = `
+        <div class="chat-layout">
+            <section class="panel">
+                <div class="chat-intro">
+                    <div class="chat-avatar">z</div>
+                    <div>
+                        <h2>Your analytics assistant</h2>
+                        <div class="chat-description">
+                            Ask about demand, profitability,
+                            experiments and forecasts.
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chatHistory" class="chat-history"
+                     role="log" aria-live="polite"></div>
+
+                <form id="chatForm" class="chat-form">
+                    <input
+                        id="chatInput"
+                        class="chat-input"
+                        placeholder="Ask a question about Zippto..."
+                        aria-label="Ask a data question"
+                        maxlength="500"
+                        autocomplete="off"
+                    >
+                    <button id="chatSend" class="chat-send"
+                            type="submit">Ask</button>
+                </form>
+
+                <div class="chat-suggestions"
+                     id="chatSuggestions"></div>
+
+                <div class="chat-description"
+                     style="margin-top:14px">
+                    Answers use validated data and supported
+                    question patterns. This is an intent-based
+                    assistant, not a general-purpose language model.
+                    Questions use their own scope, independent
+                    of sidebar filters.
+                </div>
+            </section>
+        </div>
+    `;
+
+    const history = $("chatHistory");
+
+    if (!chatHistory.length && !chatPending) {
+
+        chatMessage(
+            history,
+            "assistant",
+            "Hello! Ask me about Zippto's orders, margins, " +
+            "customer behaviour or forecast demand."
+        );
+    }
+
+    chatHistory.forEach(item => {
+
+        chatMessage(history, "user", item.question);
+
+        chatMessage(
+            history,
+            "assistant",
+            item.answer,
+            item
+        );
+    });
+
+    if (chatPending) {
+
+        chatMessage(
+            history,
+            "user",
+            chatPending.question
+        );
+
+        const thinking = document.createElement("div");
+
+        thinking.className =
+            "chat-message chat-assistant chat-thinking";
+
+        thinking.textContent = "Calculating from data...";
+
+        history.appendChild(thinking);
+    }
+
+    const input = $("chatInput");
+
+    $("chatSend").disabled = Boolean(chatPending);
+
+    input.disabled = Boolean(chatPending);
+
+    $("chatForm").onsubmit = event => {
+
+        event.preventDefault();
+
+        submitChat(input.value);
+    };
+
+    suggestedQuestions.forEach(question => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "chat-suggestion";
+
+        button.textContent = question;
+
+        button.disabled = Boolean(chatPending);
+
+        button.onclick = () => submitChat(question);
+
+        $("chatSuggestions").appendChild(button);
+    });
+
+    history.scrollTop = history.scrollHeight;
+
+    requestAnimationFrame(size);
+}
+
 function render(animateCards=true){if(!metrics)return;
  plotJobs=[];
  if(typeof Plotly!=="undefined")document.querySelectorAll("#screen .js-plotly-plot").forEach(el=>Plotly.purge(el));
  clearTimeout(entryTimer);$("main").classList.remove("page-enter");
 
  $("pageTitle").textContent=pageInfo[page][0];$("pageSubtitle").textContent=pageInfo[page][1];
- $("scope").textContent=page==="experiment"?"Full experiment":filters.period+" · "+filters.city.length+" cities";
- $("metrics").classList.toggle("is-hidden",page==="experiment"||!metrics.kpi.orders);
- if(page==="experiment")experimentView(animateCards);
+ $("scope").textContent=page==="ask"?"Question scope":page==="experiment"?"Full experiment":filters.period+" · "+filters.city.length+" cities";
+ $("metrics").classList.toggle("is-hidden",page==="ask"||page==="experiment"||!metrics.kpi.orders);
+ if(page==="ask")chatView();
+    else if(page==="experiment")experimentView(animateCards);
  else if(!metrics.kpi.orders){$("screen").innerHTML='<div class="empty">No delivered orders match your selected filters. Adjust the filters and click Apply.</div>'}
  else{showKpis(animateCards);({overview,economics,operations}[page])()}
  document.querySelectorAll("#screen .panel").forEach((el,i)=>{
@@ -307,7 +732,7 @@ function render(animateCards=true){if(!metrics)return;
 window.addEventListener("message",event=>{
  if(event.source!==window.parent||event.data?.type!=="streamlit:render")return;
  const args=event.data.args;if(!args||!args.metrics)return;
- const previous=filters;opts=args.options;filters=args.filters;metrics=args.metrics;experiment=args.experiment;
+ const previous=filters;opts=args.options;filters=args.filters;metrics=args.metrics;experiment=args.experiment;syncChat(args);
  if(!draft||JSON.stringify(previous)!==JSON.stringify(filters)){draft=clone(filters);openFilters()}
  pending=false;$("apply").disabled=false;$("apply").textContent="Apply filters";$("main").classList.remove("loading");
  render(true)
