@@ -1,0 +1,3 @@
+customer_segment,total_customers,total_pre_day_orders,total_post_day_orders,pre_purchase_rate_pct,post_purchase_rate_pct,pre_orders_per_customer,post_orders_per_customer,absolute_order_change,order_growth_pct
+Night User,8968,30975.0,30842.0,86.7,86.31,3.4539,3.4391,-0.0148,-0.43
+Non-night User,33032,112280.0,113541.0,86.19,86.62,3.3991,3.4373,0.0382,1.12

@@ -1,0 +1,3 @@
+customer_segment,total_customers,pre_day_gmv,post_day_gmv,pre_gmv_per_customer,post_gmv_per_customer,gmv_change_per_customer,pre_day_margin,post_day_margin,pre_margin_per_customer,post_margin_per_customer,margin_change_per_customer,total_day_margin_change,total_night_margin
+Night User,8968,17855995.51,17725652.68,1991.08,1976.54,-14.53,2941594.11,2921782.11,328.01,325.8,-2.21,-19811.99,-714893.05
+Non-night User,33032,64771405.25,65337998.5,1960.87,1978.02,17.15,10694319.62,10777699.44,323.76,326.28,2.52,83379.83,0.0
