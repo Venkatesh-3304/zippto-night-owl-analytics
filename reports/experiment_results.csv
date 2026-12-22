@@ -1,0 +1,9 @@
+metric,unit,reference_group_or_period,comparison_group_or_period,reference_value,comparison_value,effect_comparison_minus_reference,ci95_lower,ci95_upper,p_value_reported,method,significance
+night_conversion,percentage points,control,free_delivery,21.175,21.5281,0.3531,-0.4307,1.1369,0.377278,"Welch, customer-level binary outcome",Not significant
+night_orders_per_assigned_user,orders/user,control,free_delivery,0.650129,0.746706,0.096577,0.06696,0.126193,<0.001,Welch,Significant
+variable_margin_per_assigned_user,INR/user,control,free_delivery,38.442173,25.70806,-12.734112,-14.346892,-11.121333,<0.001,Welch,Significant
+fully_allocated_margin_per_assigned_user,INR/user,control,free_delivery,-7.262041,-26.689822,-19.427781,-20.807284,-18.048278,<0.001,Welch,Significant
+aov,INR/order,control,free_delivery,474.542722,475.535941,0.993219,-4.206461,6.192898,0.708119,Customer-level delta method,Not significant
+fully_allocated_margin_per_order,INR/order,control,free_delivery,-11.170151,-35.743422,-24.573271,-26.15485,-22.991691,<0.001,Customer-level delta method,Significant
+variable_margin_per_order,INR/order,control,free_delivery,59.130053,34.428631,-24.701422,-25.862211,-23.540633,<0.001,Customer-level delta method,Significant
+novelty_change_in_treatment_effect,weekly orders/user,Early treatment effect (weeks 1-2),Late treatment effect (weeks 7-8),0.025239,0.003044,-0.022195,-0.027894,-0.016495,<0.001,"Welch, within-customer change",Significant
