@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zippto | Night Owl</title>
+<script src="plotly.min.js"></script>
+<style>
+:root{--bg:#f2edf7;--panel:#fff;--ink:#28153b;--muted:#776783;--line:#e9e0ef;--purple:#6725b3;--purple2:#44206a;--pink:#e73e91;--soft:#f3eaff;--green:#128264;--red:#cb435d;--shadow:0 5px 22px #51237409;--chartgrid:#eee6f3}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+body.dark{--bg:#1d102b;--panel:#291a38;--ink:#f6efff;--muted:#b4a2c8;--line:#453354;--purple:#b98cfb;--purple2:#a1a0ea;--pink:#fb70b4;--soft:#3c2655;--green:#5bdbac;--red:#ff7890;--shadow:0 5px 22px #00000020;--chartgrid:#473754}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}button{border:none;color:inherit}button:disabled{opacity:.55;cursor:wait}
+.shell{max-width:1640px;margin:0 auto;padding:15px 18px 25px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:10px 14px;box-shadow:var(--shadow);position:relative;z-index:5}
+.brand{display:flex;gap:10px;align-items:center;min-width:155px}.brand-mark{height:42px;width:42px;display:grid;place-items:center;border-radius:15px;color:white;font-size:27px;font-weight:900;background:linear-gradient(135deg,#4b138a,#9a40df);box-shadow:0 4px 14px #7629c530}.brand b{font-size:24px;font-weight:875;letter-spacing:-1.8px}.brand b span{color:var(--pink)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.nav button{border-radius:12px;padding:11px 16px;background:transparent;color:var(--muted);font-size:13px;font-weight:650;transition:all .22s}.nav button:hover{background:var(--soft);color:var(--ink)}.nav button.active{background:var(--purple);color:white;box-shadow:0 3px 11px #6320a82a}.nav button:active,.primary:active{transform:scale(.97)}
+.tools{display:flex;align-items:center;gap:8px}.theme,.filter-toggle{border:1px solid var(--line);border-radius:12px;background:var(--panel);height:41px;padding:0 12px;font-size:17px}.theme:hover,.filter-toggle:hover{background:var(--soft)}.filter-toggle{display:none}.date{color:var(--muted);font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:19px;margin-top:19px;align-items:start}.side{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:17px 14px;box-shadow:var(--shadow)}.side h2{font-size:17px;margin:0 0 14px}.side-label{font-size:12px;font-weight:650;color:var(--muted);margin:16px 0 8px;display:block}.side select,.store-select{border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);padding:10px 11px;width:100%;outline:none}
+details{border-bottom:1px solid var(--line);padding:10px 0}details:last-of-type{border:0}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"⌄";color:var(--muted);font-size:16px}details[open] summary::after{transform:rotate(180deg)}.checks{display:grid;gap:6px;margin-top:9px;max-height:190px;overflow:auto}.checks label{display:flex;align-items:center;gap:8px;padding:4px 4px;color:var(--muted);font-size:12px;cursor:pointer}.checks input{width:15px;height:15px;accent-color:var(--purple)}.mini-count{color:var(--purple);font-size:11px;margin-left:auto;margin-right:8px}.primary{display:block;width:100%;padding:11px;border-radius:12px;background:linear-gradient(120deg,#6725b3,#933bc7);color:#fff;font-weight:700;box-shadow:0 4px 14px #6622ac30;transition:transform .2s,box-shadow .2s;margin-top:14px}.primary:hover{box-shadow:0 6px 18px #6622ac45;transform:translateY(-1px)}.clear{display:block;width:100%;padding:10px;background:transparent;color:var(--muted);text-align:center;font-size:12px}.clear:hover{color:var(--purple)}.side-note{font-size:11px;color:var(--muted);line-height:1.6;padding:10px 0 0;border-top:1px solid var(--line)}
+main{min-width:0}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:2px 1px 17px}.heading h1{font-size:clamp(24px,3vw,36px);margin:0;letter-spacing:-1.3px;line-height:1.14;font-weight:800}.heading p{font-size:13px;color:var(--muted);margin:6px 0 0}.scope{display:flex;align-items:center;gap:6px;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;font-size:11px;color:var(--muted);white-space:nowrap}.scope i{width:7px;height:7px;background:var(--green);border-radius:50%}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;position:relative;margin-bottom:17px}.kpi{min-height:125px;position:relative;overflow:hidden;border-radius:19px;padding:17px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease;animation:rise .48s both;animation-delay:var(--delay,0s)}.kpi:hover,.panel:hover{transform:translateY(-3px);box-shadow:0 12px 28px #5d2d8b15}.kpi .k-label{font-size:12px;font-weight:650;color:var(--muted);display:block;padding-right:24px}.kpi .value{font-size:clamp(22px,2.6vw,33px);letter-spacing:-1.2px;font-weight:780;font-variant-numeric:tabular-nums;line-height:1.15;margin:13px 0 6px;white-space:nowrap}.kpi .sub{font-size:11px;color:var(--muted)}.kicon{position:absolute;right:13px;top:13px;display:grid;place-items:center;background:var(--soft);color:var(--purple);border-radius:11px;width:30px;height:30px;font-size:17px;font-weight:700}.kpi.hero{grid-column:span 2;background:linear-gradient(130deg,#35104f 0%,#6924af 55%,#8b309a 100%);border:0;color:white;box-shadow:0 10px 23px #6525a62b}.hero .k-label,.hero .sub{color:#ead6ff}.hero .value{font-size:clamp(28px,3.3vw,44px);color:white}.hero .kicon{background:#ffffff24;color:white}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff25;border-radius:50%;right:-52px;bottom:-94px;box-shadow:0 0 0 18px #ffffff09,0 0 0 36px #ffffff09;pointer-events:none}.hero .sub{position:relative;z-index:1}.hero .value{position:relative;z-index:1}
+.kpi.negative .value{color:var(--red)}.kpi.positive .value{color:var(--green)}.hero.negative .value,.hero.positive .value{color:white}
+.panels{display:grid;grid-template-columns:1.5fr 1fr;gap:15px;margin-bottom:15px}.panel{border-radius:20px;padding:19px 18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0;transition:transform .22s,box-shadow .22s;animation:rise .5s both}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}.panel h2{font-size:16px;letter-spacing:-.3px;margin:0;font-weight:750}.panel p{font-size:12px;color:var(--muted);margin:4px 0 0}.plot{height:290px;min-height:260px;width:100%}.wide{grid-column:1/-1}.loading{opacity:.53;pointer-events:none;transition:opacity .2s}.empty{padding:40px;border:1px dashed var(--line);background:var(--panel);border-radius:20px;color:var(--muted);text-align:center}.notice{font-size:12px;line-height:1.6;color:var(--muted);padding:12px 15px;background:var(--soft);border-radius:12px;margin:0 0 14px}.notice strong{color:var(--ink)}
+.tablewrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px;text-align:left}thead{background:var(--soft);color:var(--muted);font-size:11px}th,td{padding:12px 13px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}tbody tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--soft)}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:700;background:#12a8811a;color:var(--green)}.pill.loss{background:#d94e6c18;color:var(--red)}.controls-row{display:flex;align-items:flex-start;gap:10px;margin:12px 0}.controls-row label{flex:1;min-width:110px;color:var(--muted);font-size:11px}.controls-row select{margin-top:5px}.secondary{font-size:12px;font-weight:650;background:var(--soft);padding:10px 12px;border-radius:11px;color:var(--purple);align-self:flex-end}.secondary:hover{filter:brightness(.95)}.cardgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:15px}.footer{padding:15px 1px 0;font-size:11px;color:var(--muted);line-height:1.6}
+#screen{animation:fade .3s}.is-hidden{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:1160px){.layout{grid-template-columns:195px minmax(0,1fr)}.nav button{padding:10px}.date{display:none}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.hero.kpi{grid-column:span 2}.panels{grid-template-columns:1fr 1fr}.kpi{padding:14px}}
+@media(max-width:760px){.shell{padding:8px}.topbar{flex-wrap:wrap;padding:9px}.brand{flex:1}.nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav button{white-space:nowrap;font-size:12px}.filter-toggle{display:block}.layout{display:block;margin-top:12px}.side{display:none;margin-bottom:12px}.side.open{display:block}.heading{align-items:flex-start}.scope{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero.kpi{grid-column:span 2}.panels{grid-template-columns:1fr;gap:10px}.panel{padding:14px}.cardgrid{grid-template-columns:1fr}.plot{height:280px}.kpi{min-height:110px}.heading h1{font-size:27px}}
+
+/* Elevated visual system: distinct canvas, floating panels, and soft chart wells. */
+:root{
+ --bg:#e7deef;--panel:#fff;--line:#ded2e7;--chartgrid:#e7dced;
+ --well:#f9f6fc;--well-border:#eee6f4;
+ --shadow:0 2px 3px #3413480c,0 9px 23px #44235d14,0 22px 42px -31px #36124b65;
+ --theme-x:50vw;--theme-y:0px;--theme-radius:1800px;
+}
+body.dark{
+ --bg:#130a20;--panel:#291b3b;--line:#4a345f;--well:#21142f;--well-border:#412b53;
+ --chartgrid:#49365b;--shadow:0 2px 4px #0005,0 12px 26px #0004,0 26px 40px -29px #0009;
+}
+body{
+ background:radial-gradient(ellipse at 92% 6%,#ebd9fa 0%,transparent 33%),
+ radial-gradient(ellipse at 5% 45%,#f0e5f7 0%,transparent 26%),var(--bg);
+}
+body.dark{background:radial-gradient(ellipse at 88% 4%,#36204c 0%,transparent 33%),var(--bg)}
+.shell{padding:20px 22px 31px}
+.layout{gap:23px;margin-top:23px}
+.topbar,.side,.panel,.kpi{box-shadow:var(--shadow)}
+.topbar{border-radius:24px;border-color:var(--line);padding:12px 14px}
+.side{padding:20px 16px}
+.nav button{transition:background .32s,color .32s,transform .32s,box-shadow .32s}
+.nav button.active{background:linear-gradient(110deg,#6320a8,#8c36cb);color:#fff;box-shadow:0 6px 14px #6923a83c}
+.heading{margin-bottom:21px}
+.metrics,.cardgrid{gap:16px}
+.metrics{margin-bottom:22px}
+.kpi{border-radius:22px;min-height:139px;padding:19px 20px;
+ transition:transform .35s cubic-bezier(.2,.85,.2,1),box-shadow .35s,border .35s;
+ animation:none;isolation:isolate}
+.kpi:not(.hero):before,.panel:before{content:"";position:absolute;top:0;left:12px;right:12px;height:1px;background:linear-gradient(90deg,transparent,#ffffffc0,transparent);pointer-events:none}
+.kpi:hover,.panel:hover{transform:translateY(-4px);box-shadow:0 15px 35px #4d28652b,0 5px 9px #4d286512}
+body.dark .kpi:hover,body.dark .panel:hover{box-shadow:0 15px 40px #0006}
+.kpi.hero{box-shadow:0 12px 27px #54208e46,0 4px 8px #4a1b8033}
+.kpi.hero:after{width:235px;height:235px;right:-50px;bottom:-138px}
+.kicon{right:16px;top:16px;width:34px;height:34px;border-radius:12px;box-shadow:0 2px 7px #53278c13}
+.kpi .value{margin-top:17px}
+.panels{gap:19px;margin-bottom:19px}
+.panel{position:relative;border-radius:24px;padding:20px 20px 18px;animation:none;
+ transition:transform .35s cubic-bezier(.2,.85,.2,1),box-shadow .35s}
+.panel-head{margin-bottom:16px}
+.panel-head h2{font-size:17px;letter-spacing:-.45px}
+.plot{height:318px;border-radius:17px;border:1px solid var(--well-border);background:var(--well);
+  padding:7px;overflow:hidden;position:relative;isolation:isolate}
+.notice{border:1px solid var(--line);box-shadow:0 2px 6px #51237407;border-radius:15px}
+.tablewrap{background:var(--well);border-color:var(--well-border)}
+#screen{animation:none}
+#main{transition:opacity .22s ease,transform .22s ease}
+#main.page-leave{opacity:0;transform:translateY(7px);pointer-events:none}
+#main.page-enter .heading{animation:heading-entry .72s cubic-bezier(.18,.8,.22,1) both}
+#main.page-enter .kpi{animation:card-entry .85s cubic-bezier(.18,.8,.22,1) both;animation-delay:var(--delay,0s)}
+#main.page-enter .panel{animation:card-entry .92s cubic-bezier(.18,.8,.22,1) both;animation-delay:var(--panel-delay,.23s)}
+#main.page-enter .plot{animation:chart-entry 1.03s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--chart-delay,.32s)}
+#main.page-enter .notice{animation:heading-entry .75s both}
+@keyframes heading-entry{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes card-entry{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes chart-entry{from{opacity:0;clip-path:inset(0 100% 0 0 round 17px)}to{opacity:1;clip-path:inset(0 0 0 0 round 17px)}}
+::view-transition-old(root){animation:none;z-index:1}
+::view-transition-new(root){animation:theme-ripple .95s cubic-bezier(.45,.05,.17,1) both;z-index:2}
+@keyframes theme-ripple{
+ from{clip-path:circle(0px at var(--theme-x) var(--theme-y))}
+ to{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}
+}
+.theme-fallback{position:fixed;z-index:99999;inset:0;background:#211331;pointer-events:none;
+ clip-path:circle(0 at var(--theme-x) var(--theme-y));animation:theme-fallback .8s ease-in-out both}
+.theme-fallback.to-light{background:#f5eefb}
+@keyframes theme-fallback{
+ 0%{clip-path:circle(0px at var(--theme-x) var(--theme-y));opacity:1}
+ 48%{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y));opacity:1}
+ 100%{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y));opacity:0}
+}
+@media(max-width:760px){.shell{padding:11px}.layout{margin-top:16px}.kpi{padding:15px;min-height:112px}.metrics,.cardgrid{gap:10px}.panels{gap:13px}.panel{padding:14px}.plot{height:300px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+<div class="brand"><div class="brand-mark">z</div><div><b>zippto<span>.</span></b><small>Night Owl</small></div></div>
+<nav class="nav" aria-label="Dashboard views">
+<button data-page="overview" class="active">Overview</button>
+<button data-page="economics">Unit economics</button>
+<button data-page="operations">Store performance</button>
+<button data-page="experiment">Experiment</button>
+</nav>
+<div class="tools"><span class="date">Aug – Nov 2026 · IST</span><button class="filter-toggle" id="mobileFilters" title="Show filters" aria-label="Toggle filters">☷</button><button class="theme" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button></div>
+</header>
+<div class="layout">
+<aside class="side" id="sidebar">
+<h2>Filters</h2>
+<label class="side-label" for="period">Launch period</label>
+<select id="period"><option>Post-launch</option><option>Pre-launch</option><option>All Periods</option></select>
+<div id="filterLists"></div>
+<button class="primary" id="apply">Apply filters</button>
+<button class="clear" id="reset">Reset filters</button>
+<div class="side-note">Filters apply to operational views. The experiment tab uses the full assigned population for valid inference.</div>
+</aside>
+<main id="main">
+<div class="heading"><div><h1 id="pageTitle">Business overview</h1><p id="pageSubtitle">Demand, retention and delivery performance.</p></div><div class="scope"><i></i><span id="scope">Loading data…</span></div></div>
+<div class="metrics" id="metrics"></div>
+<div id="screen" aria-live="polite"><div class="empty">Loading dashboard data…</div></div>
+<footer class="footer">Zippto Night Owl Analytics · Cleaned delivered orders · INR / IST · India AI Open project</footer>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=(n,d=2)=>(n<0?"−":"")+"₹"+fmt(Math.abs(n),d);
+const pct=n=>fmt(n,2)+"%";
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateFmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const groupNames={control:"Control",free_delivery:"Free delivery"};
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let opts=null, filters=null, draft=null, metrics=null, experiment=null, page="overview", pending=false, selectedCity=null, selectedStore="All stores";
+let pageTimer=null, entryTimer=null, themeBusy=false, plotJobs=[];
+const pageInfo={overview:["Business overview","Track demand, customer loyalty and delivery performance."],economics:["Unit economics","Understand where revenue becomes profit or loss."],operations:["Store performance","Drill down from city to individual store."],experiment:["Experiment readout","Free delivery versus control · randomized eight-week test."]};
+function send(type,extra={}){window.parent.postMessage({isStreamlitMessage:true,type,...extra},"*")}
+let lastHeight=0;function size(){const h=Math.ceil(document.querySelector(".shell").getBoundingClientRect().height)+6;if(h!==lastHeight){lastHeight=h;send("streamlit:setFrameHeight",{height:h})}}
+new ResizeObserver(size).observe(document.querySelector(".shell"));
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function allowedWeeks(period){return opts.week.filter(w=>period==="All Periods"||(period==="Post-launch"?w>="2026-09-28":w<"2026-09-28"))}
+function openFilters(){
+ $("period").value=draft.period;
+ const names={city:"Cities",band:"Hour band",week:"Week starting",group:"Experiment group"};
+ const label=(k,v)=>k==="week"?dateFmt(v):k==="group"?groupNames[v]||v:v;
+ $("filterLists").innerHTML=["city","band","week","group"].map(k=>{
+   const vals=k==="week"?allowedWeeks(draft.period):opts[k];
+   return `<details ${k==="city"||k==="band"?"open":""}><summary>${names[k]}<span class="mini-count" id="count-${k}"></span></summary><div class="checks">${vals.map(v=>`<label><input type="checkbox" data-key="${k}" value="${safe(v)}" ${draft[k].includes(v)?"checked":""}>${safe(label(k,v))}</label>`).join("")}</div></details>`
+ }).join("");
+ document.querySelectorAll(".checks input").forEach(el=>el.onchange=()=>{
+   const k=el.dataset.key,v=el.value;
+   draft[k]=el.checked?[...new Set([...draft[k],v])]:draft[k].filter(x=>x!==v);counts();
+ });
+ counts()
+}
+function counts(){for(const k of ["city","band","week","group"]){let vals=k==="week"?allowedWeeks(draft.period):opts[k];$("count-"+k).textContent=vals.filter(v=>draft[k].includes(v)).length+"/"+vals.length}}
+$("period").onchange=e=>{if(!draft)return;draft.period=e.target.value;draft.week=allowedWeeks(draft.period);openFilters()};
+function apply(){if(!draft||pending)return;const next=clone(draft);if(JSON.stringify(next)===JSON.stringify(filters))return;pending=true;$("apply").disabled=true;$("apply").textContent="Updating…";$("main").classList.add("loading");send("streamlit:setComponentValue",{value:next,dataType:"json"})}
+$("apply").onclick=apply;
+$("reset").onclick=()=>{if(!opts)return;draft={period:"Post-launch",city:[...opts.city],band:[...opts.band],group:[...opts.group],week:allowedWeeks("Post-launch")};openFilters();apply()};
+$("mobileFilters").onclick=()=>$("sidebar").classList.toggle("open");
+
+async function changeTheme(){
+ if(themeBusy)return;
+ themeBusy=true;
+ const rect=$("theme").getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+ const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+ const root=document.documentElement;
+ root.style.setProperty("--theme-x",x+"px");root.style.setProperty("--theme-y",y+"px");root.style.setProperty("--theme-radius",radius+"px");
+ const apply=async()=>{document.body.classList.toggle("dark");$("theme").textContent=document.body.classList.contains("dark")?"☀":"☾";render(false);await Promise.allSettled(plotJobs)};
+ try{
+   if(reduceMotion){await apply()}
+   else if(typeof document.startViewTransition==="function"){
+     const transition=document.startViewTransition(apply);
+     await transition.finished;
+   }else{
+     const overlay=document.createElement("div");overlay.className="theme-fallback"+(document.body.classList.contains("dark")?" to-light":"");
+     document.body.appendChild(overlay);
+     await new Promise(r=>setTimeout(r,370));await apply();
+     setTimeout(()=>overlay.remove(),440);
+   }
+ }catch(err){console.warn("Theme transition unavailable",err)}
+ finally{themeBusy=false}
+}
+$("theme").onclick=changeTheme;
+
+for(const b of document.querySelectorAll(".nav button")){
+ b.onclick=()=>{
+   if(themeBusy)return;if(b.dataset.page===page){clearTimeout(pageTimer);$("main").classList.remove("page-leave");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));return;}
+   clearTimeout(pageTimer);
+   document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));
+   $("main").classList.remove("page-enter");$("main").classList.add("page-leave");
+   const transition=()=>{page=b.dataset.page;$("main").classList.remove("page-leave");render(true)};
+   if(reduceMotion)transition();else pageTimer=setTimeout(transition,220);
+ }
+}
+function card(label,id,sub,ico,cls,index){
+ return `<article class="kpi ${cls}" style="--delay:${index*.085}s"><span class="k-label">${safe(label)}</span><span class="kicon" aria-hidden="true">${ico}</span><div class="value" id="val-${id}">—</div><div class="sub">${safe(sub)}</div></article>`
+}
+function animate(id,value,format,run){const el=$("val-"+id);if(!el)return;const start=0;if(!run||reduceMotion){el.textContent=format(value);return}el.textContent=format(0);let t0=null;function tick(t){if(!el.isConnected)return;if(t0===null)t0=t;const p=Math.min(1,(t-t0)/1150),ease=1-Math.pow(1-p,3);el.textContent=format(start+(value-start)*ease);if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+function showKpis(run){let k=metrics.kpi,m=k.margin_order;
+ $("metrics").innerHTML=card("Contribution margin / order","margin",m<0?"Loss-making selection":"Non-negative contribution","₹","hero "+(m<0?"negative":"positive"),0)
+ +card("Delivered orders","orders",fmt(k.customers)+" ordering customers","↗","",1)
+ +card("Gross GMV","gmv","Before refunds","₹","",2)
+ +card("Average order value","aov","Gross GMV / delivered orders","∑","",3)
+ +card("Repeat customer rate","repeat","2+ orders in selected data","⟳","",4)
+ +card("On-time delivery","ontime","Within promised minutes","✓","",5)
+ +card("Net GMV","net","After refund adjustment","₹","",6);
+ animate("margin",m,x=>money(x),run);animate("orders",k.orders,x=>fmt(x),run);animate("gmv",k.gross,x=>"₹"+fmt(x/1e7,2)+" Cr",run);
+ animate("aov",k.aov,x=>money(x),run);animate("repeat",k.repeat,pct,run);animate("ontime",k.ontime,pct,run);animate("net",k.net,x=>"₹"+fmt(x/1e7,2)+" Cr",run)
+}
+function panel(title,subtitle,id,wide=false){return `<section class="panel ${wide?"wide":""}"><div class="panel-head"><div><h2>${safe(title)}</h2><p>${safe(subtitle)}</p></div></div><div class="plot" id="${id}"></div></section>`}
+function colors(){const css=getComputedStyle(document.body);return {purple:css.getPropertyValue("--purple").trim(),pink:css.getPropertyValue("--pink").trim(),ink:css.getPropertyValue("--ink").trim(),muted:css.getPropertyValue("--muted").trim(),line:css.getPropertyValue("--chartgrid").trim(),green:css.getPropertyValue("--green").trim(),red:css.getPropertyValue("--red").trim()}}
+function plot(id,traces,layout={}){
+ let e=$(id);if(!e)return;
+ if(typeof Plotly==="undefined"){e.textContent="Plotly could not load.";return}
+ let c=colors(), dark=document.body.classList.contains("dark");
+ const base={margin:{l:52,r:14,t:30,b:44},height:302,paper_bgcolor:"transparent",plot_bgcolor:"transparent",
+  font:{family:"system-ui, sans-serif",size:11,color:c.muted},
+  legend:{orientation:"h",y:1.13,x:0,font:{size:11}},bargap:.28,barcornerradius:10,
+  xaxis:{gridcolor:c.line,showgrid:false,automargin:true,tickfont:{size:11}},
+  yaxis:{gridcolor:c.line,griddash:"dot",zerolinecolor:c.line,automargin:true,tickfont:{size:11}},
+  hoverlabel:{bgcolor:dark?"#332342":"#ffffff",bordercolor:c.line,font:{color:c.ink,size:12}},
+  transition:{duration:reduceMotion?0:430,easing:"cubic-in-out"}};
+ const merged={...base,...layout,xaxis:{...base.xaxis,...layout.xaxis},yaxis:{...base.yaxis,...layout.yaxis},legend:{...base.legend,...layout.legend}};
+ const styled=traces.map(t=>t.type==="bar"?{...t,marker:{...t.marker,cornerradius:10}}:t);
+ const task=Plotly.react(e,styled,merged,{responsive:true,displayModeBar:false,displaylogo:false})
+    .then(()=>{size()}).catch(err=>{console.warn(err);if(e.isConnected)e.textContent="Chart could not be rendered."});
+ plotJobs.push(task);
+}
+function traces(rows,x,y,type="bar",options={}){let c=colors();return ["Day","Night"].filter(b=>rows.some(r=>r.time_band===b)).map(b=>{
+ let rs=rows.filter(r=>r.time_band===b).sort((a,b)=>String(a[x]).localeCompare(String(b[x]),undefined,{numeric:true}));
+ let color=b==="Day"?c.pink:c.purple;
+ return {name:b,type:type==="line"?"scatter":type,mode:type==="line"?"lines+markers":undefined,x:rs.map(r=>r[x]),y:rs.map(r=>r[y]),
+          marker:{color,size:8,line:{color:document.body.classList.contains("dark")?"#291b3b":"#fff",width:type==="line"?2:0}},line:{color,width:3.5,shape:"linear"},...options}
+})}
+function table(rows,cols){return '<div class="tablewrap"><table><thead><tr>'+cols.map(c=>'<th>'+safe(c[0])+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+ (c[2]?c[2](r[c[1]]):safe(r[c[1]]))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}
+function profitPill(n){return `<span class="pill ${n<0?"loss":""}">${n<0?"Loss-making":"Non-negative"}</span>`}
+function overview(){let c=colors();
+ $("screen").innerHTML=`<div class="panels">${panel("Weekly order trend","Delivered orders by hour band","weekly")}${panel("City demand","Share of delivered orders","cityOrders")}${panel("Hourly demand","Delivery window in IST","hourly",true)}</div><section class="panel"><div class="panel-head"><div><h2>City scorecard</h2><p>Demand, basket value, contribution and service quality</p></div></div>${table(metrics.city_totals,[["City","city"],["Orders","orders",fmt],["AOV","aov",money],["Margin/order","margin_order",money],["On-time","ontime",pct],["Status","margin_order",profitPill]])}</section>`;
+ plot("weekly",traces(metrics.weekly,"week","orders","line",{fill:"tozeroy",fillcolor:"rgba(124,58,180,.075)"}),{yaxis:{title:"Orders",gridcolor:c.line},xaxis:{tickformat:"%d %b"}});
+ let cs=metrics.city_totals;plot("cityOrders",[{type:"pie",hole:.71,labels:cs.map(r=>r.city),values:cs.map(r=>r.orders),marker:{colors:[c.purple,c.pink,"#a68adf","#e7a4cd"],line:{color:document.body.classList.contains("dark")?"#21142f":"#f9f6fc",width:4}},textinfo:"percent",hovertemplate:"%{label}<br>%{value:,} orders<extra></extra>"}],{showlegend:true,margin:{l:5,r:5,t:20,b:32},legend:{orientation:"h",y:-.08,x:.0},annotations:[{xref:"paper",yref:"paper",x:.5,y:.52,text:"<b>"+fmt(metrics.kpi.orders)+"</b><br><span style='font-size:10px'>orders</span>",showarrow:false,font:{color:c.ink,size:19}}]});
+ plot("hourly",traces(metrics.hours,"order_hour","orders"),{barmode:"stack",xaxis:{dtick:1,title:"Hour (IST)"},yaxis:{title:"Orders",gridcolor:c.line}});
+}
+function economics(){let c=colors(),k=metrics.kpi,v=metrics.costs;
+ $("screen").innerHTML=`<div class="panels">${panel("Margin trajectory","Weekly contribution per order","weeklyMargin")}${panel("Day vs night","Contribution margin per order","bandMargin")}${panel("City economics","Compare profitability by hour band","cityMargin")}${panel("Unit margin waterfall","Net revenue minus operating costs","waterfall")}</div><div class="notice"><strong>Accounting note:</strong> Store costs are allocated shares under M2, not incremental rollout costs. Net revenue incorporates refunds, discounts and the official goods-margin rule.</div>`;
+ plot("weeklyMargin",traces(metrics.weekly,"week","margin_order","line"),{yaxis:{title:"₹ / order",gridcolor:c.line,zeroline:true,zerolinecolor:c.muted},xaxis:{tickformat:"%d %b"}});
+ plot("bandMargin",traces(metrics.bands,"time_band","margin_order"),{showlegend:false,yaxis:{title:"₹ / order",gridcolor:c.line,zeroline:true,zerolinecolor:c.muted}});
+ plot("cityMargin",traces(metrics.cities,"city","margin_order"),{barmode:"group",yaxis:{title:"₹ / order",gridcolor:c.line,zeroline:true,zerolinecolor:c.muted}});
+ const changes=[v.revenue,-v.rider,-v.packaging,-v.store], labels=["Revenue","Rider","Packaging","Store","Margin"];
+ let balance=0,bases=[],heights=[],connectors=[];
+ changes.forEach((value,i)=>{let end=balance+value;bases.push(Math.min(balance,end));heights.push(Math.abs(value));balance=end;connectors.push({type:"line",x0:i+.3,x1:i+.7,y0:balance,y1:balance,line:{color:c.muted,width:1,dash:"dot"}})});
+ bases.push(Math.min(0,balance));heights.push(Math.abs(balance));
+ plot("waterfall",[{type:"bar",x:[0,1,2,3,4],y:heights,base:bases,width:.6,customdata:[...changes,balance],
+  marker:{color:[c.purple,c.pink,c.pink,c.pink,balance>=0?c.green:c.red]},text:[...changes,balance].map(x=>money(x,1)),textposition:"outside",cliponaxis:false,hovertemplate:"%{customdata:,.2f} INR<extra></extra>"}],
+  {showlegend:false,shapes:connectors,xaxis:{tickmode:"array",tickvals:[0,1,2,3,4],ticktext:labels},yaxis:{title:"₹ / order",gridcolor:c.line,zeroline:true,zerolinecolor:c.muted}});
+}
+function operations(){let cities=[...new Set(metrics.stores.map(r=>r.city))].sort();if(!cities.includes(selectedCity))selectedCity=cities[0];
+ let ss=metrics.stores.filter(r=>r.city===selectedCity);if(!ss.some(r=>r.store_id===selectedStore))selectedStore="All stores";
+ $("screen").innerHTML=`<section class="panel" style="margin-bottom:15px"><div class="panel-head"><div><h2>Explore stores</h2><p>Select a city, then narrow down to a store.</p></div></div><div class="controls-row"><label>City<select class="store-select" id="drillCity">${cities.map(v=>`<option ${v===selectedCity?"selected":""}>${safe(v)}</option>`).join("")}</select></label><label>Store<select class="store-select" id="drillStore"><option>All stores</option>${ss.map(r=>`<option ${r.store_id===selectedStore?"selected":""}>${safe(r.store_id)}</option>`).join("")}</select></label><button class="secondary" id="exportStores">Download CSV</button></div><div id="storeDetail"></div><div id="storePlot" class="plot"></div><div id="storeTable"></div></section>`;
+ $("drillCity").onchange=e=>{selectedCity=e.target.value;selectedStore="All stores";operations()};
+ $("drillStore").onchange=e=>{selectedStore=e.target.value;storeDetail()};
+ $("exportStores").onclick=()=>{let rows=selectedStore==="All stores"?ss:ss.filter(r=>r.store_id===selectedStore);let cols=["city","store_id","orders","gross","net","aov","margin_order","ontime","margin"];let csv=cols.join(",")+"\n"+rows.map(r=>cols.map(k=>JSON.stringify(r[k])).join(",")).join("\n");let url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));let a=document.createElement("a");a.href=url;a.download=selectedCity.toLowerCase()+"_stores.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ storeDetail();
+}
+function storeDetail(){let c=colors();let ss=metrics.stores.filter(r=>r.city===selectedCity && (selectedStore==="All stores"||r.store_id===selectedStore)).sort((a,b)=>b.margin_order-a.margin_order);
+ $("storeDetail").innerHTML=selectedStore==="All stores"?"":`<div class="notice"><strong>${safe(selectedStore)}</strong> · ${fmt(ss[0].orders)} orders · ${money(ss[0].margin_order)} contribution/order · ${pct(ss[0].ontime)} on time</div>`;
+ plot("storePlot",[{type:"bar",x:ss.map(r=>r.store_id),y:ss.map(r=>r.margin_order),marker:{color:ss.map(r=>r.margin_order>=0?c.green:c.red)},hovertemplate:"%{x}<br>₹%{y:.2f}/order<extra></extra>"}],{yaxis:{title:"₹ / order",gridcolor:c.line,zeroline:true,zerolinecolor:c.muted}});
+ $("storeTable").innerHTML=table(ss,[["Store","store_id"],["Orders","orders",fmt],["Net GMV","net",money],["AOV","aov",money],["Margin/order","margin_order",money],["On-time","ontime",pct],["Profitability","margin_order",profitPill]]);
+}
+function experimentView(run=true){let e=experiment,c=colors(),rs=e.results||[];
+ $("screen").innerHTML=`<div class="notice"><strong>Full randomized population:</strong> This page ignores operational filters. All 42,000 assigned users are included, even customers with no orders.</div><div class="cardgrid">${card("Assigned customers","exusers","Control and free delivery","◎","",0)}${card("Frequency lift","exlift","Orders per assigned user","↗","positive",1)}${card("Week 8 lift","exlast","Observed late-period effect","⟳","",2)}</div><div class="panels">${panel("Novelty effect","Weekly frequency lift against control","lift",true)}</div><section class="panel"><div class="panel-head"><div><h2>Statistical evidence</h2><p>Customer-level Welch tests and ratio metric inference · 95% nominal confidence intervals</p></div></div>${rs.length?table(rs,[["Metric","metric",x=>safe(x.replaceAll("_"," "))],["Unit","unit"],["Effect","effect_comparison_minus_reference",x=>fmt(x,4)],["CI lower","ci95_lower",x=>fmt(x,4)],["CI upper","ci95_upper",x=>fmt(x,4)],["P-value","p_value_reported"],["Result","significance"]]):'<div class="notice">M4 results CSV is missing.</div>'}</section><div class="notice" style="margin-top:15px"><strong>Recommendation:</strong> Avoid blanket free night delivery at current terms. Test targeted or minimum-basket offers with variable margin per assigned user as the primary guardrail.</div>`;
+ animate("exusers",e.assigned,x=>fmt(x),run);animate("exlift",e.lift,x=>(x>=0?"+":"")+pct(x),run);animate("exlast",e.weekly.at(-1)?.lift??0,x=>pct(x),run);
+ plot("lift",[{type:"scatter",mode:"lines+markers",x:e.weekly.map(r=>r.week),y:e.weekly.map(r=>r.lift),line:{color:c.purple,width:3},marker:{color:c.pink,size:8},fill:"tozeroy",fillcolor:"rgba(124,58,180,.12)",hovertemplate:"%{x|%d %b}<br>%{y:.2f}%<extra></extra>"}],{yaxis:{title:"Lift (%)",gridcolor:c.line,zeroline:true,zerolinecolor:c.muted},xaxis:{tickformat:"%d %b"}});
+}
+function render(animateCards=true){if(!metrics)return;
+ plotJobs=[];
+ if(typeof Plotly!=="undefined")document.querySelectorAll("#screen .js-plotly-plot").forEach(el=>Plotly.purge(el));
+ clearTimeout(entryTimer);$("main").classList.remove("page-enter");
+
+ $("pageTitle").textContent=pageInfo[page][0];$("pageSubtitle").textContent=pageInfo[page][1];
+ $("scope").textContent=page==="experiment"?"Full experiment":filters.period+" · "+filters.city.length+" cities";
+ $("metrics").classList.toggle("is-hidden",page==="experiment"||!metrics.kpi.orders);
+ if(page==="experiment")experimentView(animateCards);
+ else if(!metrics.kpi.orders){$("screen").innerHTML='<div class="empty">No delivered orders match your selected filters. Adjust the filters and click Apply.</div>'}
+ else{showKpis(animateCards);({overview,economics,operations}[page])()}
+ document.querySelectorAll("#screen .panel").forEach((el,i)=>{
+   el.style.setProperty("--panel-delay",(.27+Math.min(i,5)*.11)+"s");
+   el.style.setProperty("--chart-delay",(.38+Math.min(i,5)*.11)+"s");
+ });
+ if(animateCards&&!reduceMotion){
+   void $("main").offsetWidth;$("main").classList.add("page-enter");
+   entryTimer=setTimeout(()=>$("main").classList.remove("page-enter"),2100)
+ }
+ size();
+}
+window.addEventListener("message",event=>{
+ if(event.source!==window.parent||event.data?.type!=="streamlit:render")return;
+ const args=event.data.args;if(!args||!args.metrics)return;
+ const previous=filters;opts=args.options;filters=args.filters;metrics=args.metrics;experiment=args.experiment;
+ if(!draft||JSON.stringify(previous)!==JSON.stringify(filters)){draft=clone(filters);openFilters()}
+ pending=false;$("apply").disabled=false;$("apply").textContent="Apply filters";$("main").classList.remove("loading");
+ render(true)
+});
+send("streamlit:componentReady",{apiVersion:1});size();
+</script>
+</body></html>
