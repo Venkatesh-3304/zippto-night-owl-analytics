@@ -6,8 +6,6 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Raw datasets
-data/raw/
 
 # Local database files
 *.duckdb
