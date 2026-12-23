@@ -329,8 +329,8 @@ to run the application.
 
 ## Reproduce the Full Analysis
 
-1. Download the official challenge dataset.
-2. Extract the CSV and JSON files into `data/raw/`.
+1. Use the official Zippto Night Owl v1.1 dataset included in `data/raw/`.
+2. Verify that the CSV and JSON files are present. No separate download is required.
 3. Install the analytical dependencies:
 
    ```bash
@@ -361,8 +361,7 @@ to run the application.
 
 [Official Zippto Night Owl Dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip)
 
-Raw datasets and local DuckDB database files are excluded
-from version control.
+The official raw dataset is included in `data/raw/` to support long-term reproducibility. Generated DuckDB database files remain excluded from version control and can be recreated using the provided scripts.
 
 ## Testing and Validation
 
