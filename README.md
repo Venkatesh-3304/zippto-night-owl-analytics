@@ -267,13 +267,25 @@ language-model API.
 
 ```text
 zippto-night-owl-analytics/
+├── .devcontainer/
+│   └── devcontainer.json
 ├── .streamlit/
+│   └── config.toml
 ├── dashboard_ui/
 │   └── index.html
 ├── data/
+│   ├── raw/
+│   │   ├── orders.csv
+│   │   ├── customers.csv
+│   │   ├── stores.csv
+│   │   ├── riders.csv
+│   │   ├── experiment_assignment.csv
+│   │   ├── cost_rider_by_hour.csv
+│   │   └── cost_sheet.json
 │   ├── dashboard/
 │   │   └── dashboard_metrics.parquet
 │   └── processed/
+│       └── data_quality_audit.csv
 ├── notebooks/
 │   ├── 01_data_quality_documented.ipynb
 │   ├── 02_unit_economics_documented.ipynb
@@ -282,13 +294,24 @@ zippto-night-owl-analytics/
 │   ├── 05_customer_habit_analysis.ipynb
 │   └── 06_night_demand_forecast.ipynb
 ├── reports/
+│   ├── zippto_night_owl_final_report.pdf
+│   ├── cfo_memo.md
+│   ├── answer_table.csv
+│   └── ... (supporting reports and results)
 ├── sql/
+│   ├── 01_data_cleaning.sql
+│   ├── 02_unit_economics.sql
+│   ├── 03_business_questions.sql
+│   ├── 04_experiment_analysis.sql
+│   ├── 05_customer_habit_analysis.sql
+│   └── 06_night_demand_forecast.sql
 ├── src/
 │   ├── 01_load_data.py
 │   ├── 05_prepare_dashboard_data.py
 │   └── ask_the_data.py
 ├── tests/
 │   └── test_ask_the_data.py
+├── .gitignore
 ├── app_animated.py
 ├── requirements.txt
 ├── requirements-analysis.txt
