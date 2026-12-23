@@ -418,3 +418,10 @@ Generative AI-Assisted Development
 [LinkedIn Profile](https://www.linkedin.com/in/venkatesh-ravva)
 
 
+
+## Final Project Report
+
+The comprehensive 13-page report covers all mandatory requirements, three bonus analyses, business recommendations, statistical findings, and the CFO decision memo.
+
+[View Final Analytics Report (PDF)](reports/zippto_night_owl_final_report.pdf)
+
